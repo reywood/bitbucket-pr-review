@@ -6,7 +6,7 @@ BUNDLE_FILE_NAME := bitbucket-pr-$(VERSION).zip
 BUNDLE_FILE_PATH := $(BUILD_DIR)/$(BUNDLE_FILE_NAME)
 BIN_DIR := node_modules/.bin
 ESLINT := $(BIN_DIR)/eslint
-NODE_SASS := $(BIN_DIR)/node-sass
+SASS := $(BIN_DIR)/sass
 SASS_LINT := $(BIN_DIR)/sass-lint
 
 .PHONY: bundle clean compile-scss lint test
@@ -16,9 +16,9 @@ bundle: lint $(BUNDLE_FILE_PATH)
 clean:
 	rm -rf $(BUILD_DIR)
 
-compile-scss: $(NODE_SASS)
-	$(NODE_SASS) --output src src/style.scss
-	$(NODE_SASS) --watch --output src src/style.scss
+compile-scss: $(SASS)
+	$(SASS) --no-source-map src/style.scss src/style.css
+	$(SASS) --no-source-map --watch src/style.scss src/style.css
 
 lint: $(ESLINT) $(SASS_LINT)
 	$(ESLINT) src/
@@ -35,7 +35,7 @@ $(BUNDLE_FILE_PATH):
 $(ESLINT):
 	npm install
 
-$(NODE_SASS):
+$(SASS):
 	npm install
 
 $(SASS_LINT):
